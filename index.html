@@ -693,5 +693,11 @@ const cloudLoadWatchdog=setTimeout(()=>{
   if(!cloudReady) setCloudSaveStatus('雲端載入逾時，請重新整理或檢查部署版本','error');
 },20000);
 loadCloudData();
+  window.addEventListener('beforeunload', (e) => {
+  if (cloudSavePending || cloudSaveInFlight) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
 </script>
 </body></html>
