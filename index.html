@@ -11,7 +11,6 @@ body{margin:0;background:#f6f8fa;color:var(--ink);font-family:Inter,"Noto Sans T
 button,input,select,textarea{font:inherit}
 .app{min-height:100vh;display:flex}
 .sidebar{width:116px;flex:none;background:#f1f4f7;border-right:1px solid #e8edf2;padding:24px 12px;display:flex;flex-direction:column;gap:8px}
-.brand{font-size:10px;letter-spacing:2px;color:#929aa7;font-weight:700;margin:3px 8px 18px;white-space:nowrap}
 .nav-btn{border:0;background:transparent;color:#687486;text-align:left;padding:12px 10px;border-radius:4px;font-size:13px;font-weight:650;cursor:pointer;border-left:3px solid transparent}
 .nav-btn:hover{background:#e9eef3}
 .nav-btn.active{background:#e7edf3;color:#344b62;border-left-color:#456987}
@@ -38,7 +37,6 @@ button{cursor:pointer}
 .long-table th .col-resizer{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;z-index:2;touch-action:none}
 .long-table th .col-resizer::after{content:"";position:absolute;top:25%;bottom:25%;left:3px;width:1px;background:transparent;transition:background .15s}
 .long-table th:hover .col-resizer::after,.long-table th .col-resizer.resizing::after{background:#aab7c4}
-.long-table th .col-resizer:hover{cursor:col-resize}
 .long-table.is-resizing,.long-table.is-resizing *{cursor:col-resize!important;user-select:none!important}
 .long-table th:nth-child(1){width:11%}.long-table th:nth-child(2){width:12%}.long-table th:nth-child(3){width:25%}.long-table th:nth-child(4){width:10%}.long-table th:nth-child(5){width:15%}.long-table th:nth-child(6){width:21%}.long-table th:last-child{width:66px}
 .long-table td{padding:12px 14px;border-bottom:1px solid #edf0f3;font-size:12px;line-height:1.55;vertical-align:middle;background:#fff;overflow-wrap:anywhere}
@@ -47,15 +45,16 @@ button{cursor:pointer}
 .area-cell{font-size:10px;font-weight:800;letter-spacing:.65px;white-space:nowrap;vertical-align:middle!important}
 .area-label{display:inline-flex;align-items:center;gap:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
-.area-career{--accent:#8b4655}.area-finance{--accent:#4c718e}.area-health{--accent:#568477}.area-lifestyle{--accent:#8a75a8}.area-maintenance{--accent:#697482}
-.area-career .area-cell{color:#8b4655}.area-finance .area-cell{color:#4c718e}.area-health .area-cell{color:#568477}.area-lifestyle .area-cell{color:#8a75a8}.area-maintenance .area-cell{color:#697482}
 .editable{outline:none}.editable:focus{outline:1px solid #bdc8d3;outline-offset:2px;border-radius:2px}
 .item{font-weight:700;color:#354154}.scope{color:#737e8d}.frequency{color:#657184}.method{color:#827354}
 .row-actions{white-space:nowrap;text-align:center;padding:7px 5px!important}
-.drag-handle{display:inline-flex;align-items:center;justify-content:center;width:25px;height:28px;border:0;border-radius:5px;background:transparent;color:#9aa4af;padding:0;cursor:grab;touch-action:none;transition:background .15s,color .15s}.drag-handle::before{content:"";width:11px;height:12px;background:linear-gradient(to bottom, currentColor 0 1.5px,transparent 1.5px 5px,currentColor 5px 6.5px,transparent 6.5px 10px,currentColor 10px 11.5px);border-radius:1px;opacity:.8}.drag-handle:hover{background:#f1f3f5;color:#687583}.drag-handle:active{cursor:grabbing}
+.drag-handle{display:inline-flex;align-items:center;justify-content:center;width:25px;height:28px;border:0;border-radius:5px;background:transparent;color:#9aa4af;padding:0;cursor:grab;touch-action:none;transition:background .15s,color .15s}
+.drag-handle::before{content:"";width:11px;height:12px;background:linear-gradient(to bottom, currentColor 0 1.5px,transparent 1.5px 5px,currentColor 5px 6.5px,transparent 6.5px 10px,currentColor 10px 11.5px);border-radius:1px;opacity:.8}
+.drag-handle:hover{background:#f1f3f5;color:#687583}
+.drag-handle:active{cursor:grabbing}
 .delete{border:0;background:transparent;color:#aab1bb;font-size:16px;padding:2px 5px}.delete:hover{color:#b34e58}
 .dragging{opacity:.42}
-.status-note{color:#657b8d;min-height:42px;white-space:pre-wrap}.status-note:empty::before{content:attr(data-placeholder);color:#b4bdc7}.status-note:focus{background:#fbfcfd}.week-note{margin:-10px 0 14px;color:#929ba6;font-size:11px;line-height:1.6}
+.status-note{color:#657b8d;min-height:42px;white-space:pre-wrap}.status-note:empty::before{content:attr(data-placeholder);color:#b4bdc7}.status-note:focus{background:#fbfcfd}
 /* Annual notes */
 .year-controls{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e8edf1;border-radius:8px;padding:5px 8px}
 .year-controls button{border:0;background:transparent;color:#697586;padding:5px 8px;font-size:16px}
@@ -79,7 +78,8 @@ button{cursor:pointer}
 .week-grid{display:grid;grid-template-columns:58px repeat(7,minmax(90px,1fr));grid-template-rows:36px 612px;min-width:900px;position:relative}
 .week-head{height:36px;background:#fafbfc;border-bottom:1px solid #e8edf1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#6f7a88;border-right:1px solid #edf0f3}
 .week-head:first-child{color:#8e98a5}
-.time-axis{position:relative;height:612px;background:#fff;border-right:1px solid #edf0f3}.time-label{position:absolute;left:0;right:0;height:18px;transform:translateY(-5px);display:flex;align-items:center;justify-content:center;color:#a0a6ae;font-size:9px;background:transparent}
+.time-axis{position:relative;height:612px;background:#fff;border-right:1px solid #edf0f3}
+.time-label{position:absolute;left:0;right:0;height:18px;transform:translateY(-5px);display:flex;align-items:center;justify-content:center;color:#a0a6ae;font-size:9px;background:transparent}
 .day-column{position:relative;height:612px;border-right:1px solid #edf0f3;background:repeating-linear-gradient(to bottom,#fff 0,#fff 17px,#e9edf1 17px,#e9edf1 18px)}
 .day-column.weekend{background:repeating-linear-gradient(to bottom,#fbfcfd 0,#fbfcfd 17px,#e9edf1 17px,#e9edf1 18px)}
 .day-column.today{background:repeating-linear-gradient(to bottom,#f7fafc 0,#f7fafc 17px,#e1e8ee 17px,#e1e8ee 18px)}
@@ -91,12 +91,8 @@ button{cursor:pointer}
 .week-event.short-event .event-time{display:none}
 .week-event:hover{filter:brightness(.98);box-shadow:0 1px 4px rgba(30,50,70,.12)}
 .week-event .event-time{font-size:8px;opacity:.72;margin-top:2px}
-.week-empty-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#c4cbd2;font-size:10px;pointer-events:none}
 .week-legend{display:flex;justify-content:space-between;padding:8px 2px 0;color:#9aa2ad;font-size:10px}
-.week-legend span{display:flex;align-items:center;gap:6px}
-.swatch{width:8px;height:8px;border-radius:2px;background:#a9c7d7}
 .week-toolbar{display:flex;align-items:center;gap:9px}
-.week-toolbar .muted{font-size:11px;color:#8993a0}
 /* dialogs */
 .backdrop{position:fixed;inset:0;background:rgba(31,43,58,.28);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 .backdrop.open{display:flex}
@@ -109,7 +105,19 @@ button{cursor:pointer}
 .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .secondary{border:1px solid #e0e5eb;background:#fff;color:#657184;border-radius:6px;padding:8px 13px;font-size:12px}
 @media(max-width:1050px){.month-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:700px){.app{display:block}.sidebar{width:100%;height:auto;padding:10px 12px;display:flex;flex-direction:row;gap:5px;border-right:0;border-bottom:1px solid #e8edf2;overflow:auto}.brand{display:none}.nav-btn{white-space:nowrap;padding:10px 12px}.main{padding:18px 12px 28px}.page-top{align-items:flex-start}h1{font-size:21px}.month-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.month-card{min-height:155px;padding:10px}.long-table{min-width:1060px}.week-panel{overflow-x:auto}.field input,.field select,.field textarea{font-size:16px}}
+@media(max-width:700px){
+  .app{display:block}
+  .sidebar{width:100%;height:auto;padding:10px 12px;display:flex;flex-direction:row;gap:5px;border-right:0;border-bottom:1px solid #e8edf2;overflow:auto}
+  .nav-btn{white-space:nowrap;padding:10px 12px}
+  .main{padding:18px 12px 28px}
+  .page-top{align-items:flex-start}
+  h1{font-size:21px}
+  .month-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .month-card{min-height:155px;padding:10px}
+  .long-table{min-width:1060px}
+  .week-panel{overflow-x:auto}
+  .field input,.field select,.field textarea{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -123,12 +131,17 @@ button{cursor:pointer}
     <section class="page active" id="page-management">
       <div class="page-top">
         <div><div class="eyebrow">PERSONAL MANAGEMENT</div><h1>經營事項</h1></div>
-        <div style="display:flex;gap:8px;align-items:center"><button class="secondary" id="manageAreas" type="button">管理面向</button><button class="icon-add" id="addLong" title="新增管理事項">＋</button></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="secondary" id="manageAreas" type="button">管理面向</button>
+          <button class="icon-add" id="addLong" title="新增管理事項">＋</button>
+        </div>
       </div>
       <div class="panel">
         <div class="table-scroll">
           <table class="long-table">
-            <thead><tr><th>面向</th><th>管理事項</th><th>管理範疇</th><th>頻率</th><th>管理方式</th><th>目前狀態／備註</th><th>操作</th></tr></thead>
+            <thead>
+              <tr><th>面向</th><th>管理事項</th><th>管理範疇</th><th>頻率</th><th>管理方式</th><th>目前狀態／備註</th><th>操作</th></tr>
+            </thead>
             <tbody id="longRows"></tbody>
           </table>
         </div>
@@ -139,7 +152,11 @@ button{cursor:pointer}
     <section class="page" id="page-annual">
       <div class="page-top">
         <div><div class="eyebrow">PERSONAL MANAGEMENT</div><h1>年度記事</h1></div>
-        <div class="year-controls"><button id="prevYear" aria-label="上一年">‹</button><strong id="yearLabel">2026 年</strong><button id="nextYear" aria-label="下一年">›</button></div>
+        <div class="year-controls">
+          <button id="prevYear" aria-label="上一年">‹</button>
+          <strong id="yearLabel">2026 年</strong>
+          <button id="nextYear" aria-label="下一年">›</button>
+        </div>
       </div>
       <div class="month-grid" id="monthGrid"></div>
       <div class="sync-footer"><span class="sync-status" id="annualSave">資料載入中…</span><span>年度記事</span></div>
@@ -161,574 +178,741 @@ button{cursor:pointer}
   <div class="dialog" role="dialog" aria-modal="true">
     <h2 id="dialogTitle">新增</h2>
     <div id="dialogFields"></div>
-    <div class="dialog-actions"><button class="secondary" id="dialogCancel">取消</button><button class="primary" id="dialogSave">儲存</button></div>
+    <div class="dialog-actions">
+      <button class="secondary" id="dialogCancel">取消</button>
+      <button class="primary" id="dialogSave">儲存</button>
+    </div>
   </div>
 </div>
 
 <script>
-// 請把下方字串替換為你新建立的 Google Apps Script API 部署網址（結尾為 /exec）
+// 若重新部署 Google Apps Script，請將下方替換為新的 Web App 網址（結尾必須是 /exec）
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycby4GlVn5LmAt7_vg8sXWf3xrTpnnA_qWWZ0FiRUKaj90Q-hhujKwPRRHPDyYaA8L3AF/exec';
 
-const $=s=>document.querySelector(s);
-const $$=s=>[...document.querySelectorAll(s)];
-const STORE='personalManagementStandalone_v1';
-let areas=[
- {id:'career',name:'CAREER',color:'#8b4655',sort:1},{id:'finance',name:'FINANCE',color:'#4c718e',sort:2},{id:'health',name:'HEALTH',color:'#568477',sort:3},{id:'lifestyle',name:'LIFESTYLE',color:'#8a75a8',sort:4},{id:'maintenance',name:'MAINTENANCE',color:'#697482',sort:5}
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const STORE = 'personalManagementStandalone_v1';
+
+let areas = [
+  { id: 'career', name: 'CAREER', color: '#8b4655', sort: 1 },
+  { id: 'finance', name: 'FINANCE', color: '#4c718e', sort: 2 },
+  { id: 'health', name: 'HEALTH', color: '#568477', sort: 3 },
+  { id: 'lifestyle', name: 'LIFESTYLE', color: '#8a75a8', sort: 4 },
+  { id: 'maintenance', name: 'MAINTENANCE', color: '#697482', sort: 5 }
 ];
-function areaById(id){return areas.find(a=>a.id===id)||areas[0];}
-function areaRowsForCloud(){return areas.map((a,i)=>[a.id,a.name,a.color,i+1]);}
-function applyAreaStyles(){areas.forEach(a=>{$$('.area-'+a.id).forEach(row=>{row.style.setProperty('--accent',a.color);const cell=row.querySelector('.area-cell');if(cell)cell.style.color=a.color;const dot=row.querySelector('.dot');if(dot)dot.style.background=a.color;});});}
-function activatePage(name){
-  $$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
-  $$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
-  localStorage.setItem(STORE+'_active',name);
+
+function areaById(id) { return areas.find(a => a.id === id) || areas[0]; }
+function areaRowsForCloud() { return areas.map((a, i) => [a.id, a.name, a.color, i + 1]); }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
-$$('.nav-btn').forEach(b=>b.addEventListener('click',()=>activatePage(b.dataset.page)));
-function refreshAreaCells(){
-  const body=$('#longRows');
-  areas.forEach(a=>{
-    const group=$$('#longRows tr.area-'+a.id);
-    group.forEach((row,i)=>{
-      row.classList.toggle('group-start',i===0);
-      const cell=row.querySelector('.area-cell');
-      if(cell)cell.innerHTML=i===0?`<span class="area-label"><span class="dot"></span>${escapeHtml(a.name)}</span>`:'';
+
+function applyAreaStyles() {
+  areas.forEach(a => {
+    $$('.area-' + a.id).forEach(row => {
+      row.style.setProperty('--accent', a.color);
+      const cell = row.querySelector('.area-cell');
+      if (cell) cell.style.color = a.color;
+      const dot = row.querySelector('.dot');
+      if (dot) dot.style.background = a.color;
     });
   });
-  areas.forEach(a=>$$('#longRows tr.area-'+a.id).forEach(row=>body.append(row)));
+}
+
+function activatePage(name) {
+  $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+  $$('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + name));
+  localStorage.setItem(STORE + '_active', name);
+}
+$$('.nav-btn').forEach(b => b.addEventListener('click', () => activatePage(b.dataset.page)));
+
+function refreshAreaCells() {
+  const body = $('#longRows');
+  areas.forEach(a => {
+    const group = $$('#longRows tr.area-' + a.id);
+    group.forEach((row, i) => {
+      row.classList.toggle('group-start', i === 0);
+      const cell = row.querySelector('.area-cell');
+      if (cell) cell.innerHTML = i === 0 ? `<span class="area-label"><span class="dot"></span>${escapeHtml(a.name)}</span>` : '';
+    });
+  });
+  areas.forEach(a => $$('#longRows tr.area-' + a.id).forEach(row => body.append(row)));
   applyAreaStyles();
 }
 
-function initColumnResizing(){
-  const table=$('.long-table');
-  const headers=[...table.querySelectorAll('thead th')];
-  const defaults=[130,145,250,100,150,210,66];
-  const minWidths=[90,100,130,75,100,130,58];
-  const saved=JSON.parse(localStorage.getItem(STORE+'_columnWidths')||'null');
-  const widths=headers.map((_,i)=>Math.max(minWidths[i],Number(saved?.[i])||defaults[i]));
-  function applyWidths(){
-    headers.forEach((th,i)=>{th.style.width=widths[i]+'px';th.style.minWidth=minWidths[i]+'px';});
-    table.style.width=Math.max(1060,widths.reduce((a,b)=>a+b,0))+'px';
-    table.style.minWidth='1060px';
+function initColumnResizing() {
+  const table = $('.long-table');
+  const headers = [...table.querySelectorAll('thead th')];
+  const defaults = [130, 145, 250, 100, 150, 210, 66];
+  const minWidths = [90, 100, 130, 75, 100, 130, 58];
+  const saved = JSON.parse(localStorage.getItem(STORE + '_columnWidths') || 'null');
+  const widths = headers.map((_, i) => Math.max(minWidths[i], Number(saved?.[i]) || defaults[i]));
+
+  function applyWidths() {
+    headers.forEach((th, i) => { th.style.width = widths[i] + 'px'; th.style.minWidth = minWidths[i] + 'px'; });
+    table.style.width = Math.max(1060, widths.reduce((a, b) => a + b, 0)) + 'px';
+    table.style.minWidth = '1060px';
   }
-  headers.forEach((th,index)=>{
-    const grip=document.createElement('span');
-    grip.className='col-resizer';grip.setAttribute('role','separator');grip.setAttribute('aria-orientation','vertical');
-    grip.setAttribute('aria-label',`調整${th.textContent.trim()}欄寬`);grip.title='拖曳調整欄寬';
-    grip.addEventListener('pointerdown',e=>{
-      if(e.button!==0&&e.pointerType==='mouse')return;
-      e.preventDefault();e.stopPropagation();
-      const startX=e.clientX,startWidth=widths[index];
-      grip.classList.add('resizing');table.classList.add('is-resizing');
+
+  headers.forEach((th, index) => {
+    const grip = document.createElement('span');
+    grip.className = 'col-resizer';
+    grip.setAttribute('role', 'separator');
+    grip.setAttribute('aria-orientation', 'vertical');
+    grip.setAttribute('aria-label', `調整${th.textContent.trim()}欄寬`);
+    grip.title = '拖曳調整欄寬';
+    grip.addEventListener('pointerdown', e => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      e.stopPropagation();
+      const startX = e.clientX;
+      const startWidth = widths[index];
+      grip.classList.add('resizing');
+      table.classList.add('is-resizing');
       grip.setPointerCapture?.(e.pointerId);
-      const move=ev=>{widths[index]=Math.max(minWidths[index],startWidth+(ev.clientX-startX));applyWidths();};
-      const finish=()=>{
-        grip.classList.remove('resizing');table.classList.remove('is-resizing');
-        localStorage.setItem(STORE+'_columnWidths',JSON.stringify(widths.map(Math.round)));
-        grip.removeEventListener('pointermove',move);grip.removeEventListener('pointerup',finish);grip.removeEventListener('pointercancel',finish);
+      const move = ev => { widths[index] = Math.max(minWidths[index], startWidth + (ev.clientX - startX)); applyWidths(); };
+      const finish = () => {
+        grip.classList.remove('resizing');
+        table.classList.remove('is-resizing');
+        localStorage.setItem(STORE + '_columnWidths', JSON.stringify(widths.map(Math.round)));
+        grip.removeEventListener('pointermove', move);
+        grip.removeEventListener('pointerup', finish);
+        grip.removeEventListener('pointercancel', finish);
       };
-      grip.addEventListener('pointermove',move);grip.addEventListener('pointerup',finish);grip.addEventListener('pointercancel',finish);
+      grip.addEventListener('pointermove', move);
+      grip.addEventListener('pointerup', finish);
+      grip.addEventListener('pointercancel', finish);
     });
     th.append(grip);
   });
   applyWidths();
 }
-function saveLong(){scheduleCloudSave();}
-function loadLong(){
-  $$('#longRows tr').forEach(row=>{
-    const actions=row.querySelector('.row-actions');
-    if(actions&&!row.querySelector('.status-note'))actions.insertAdjacentHTML('beforebegin','<td class="editable status-note" contenteditable="true" data-placeholder="補充目前狀態…"></td>');
-    if(actions&&!actions.querySelector('.drag-handle'))actions.insertAdjacentHTML('afterbegin','<button class="drag-handle" type="button" aria-label="拖曳排序" title="拖曳調整順序"></button>');
-    const handle=row.querySelector('.drag-handle');if(handle)handle.textContent='';
-  });
-  refreshAreaCells();
-}
-loadLong();
+
+function saveLong() { scheduleCloudSave(); }
 initColumnResizing();
-$('#longRows').addEventListener('input',saveLong);
-$('#longRows').addEventListener('click',e=>{
-  const deleteButton=e.target.closest('.delete');
-  if(!deleteButton)return;
-  const row=deleteButton.closest('tr');
-  const itemName=row.querySelector('.item')?.textContent.trim() || '這筆管理事項';
-  const confirmed=window.confirm(`確定要刪除「${itemName}」嗎？\n\n刪除後將同步更新 Google Sheets，且無法自動復原。`);
-  if(!confirmed)return;
+
+$('#longRows').addEventListener('input', saveLong);
+$('#longRows').addEventListener('click', e => {
+  const deleteButton = e.target.closest('.delete');
+  if (!deleteButton) return;
+  const row = deleteButton.closest('tr');
+  const itemName = row.querySelector('.item')?.textContent.trim() || '這筆管理事項';
+  if (!window.confirm(`確定要刪除「${itemName}」嗎？\n\n刪除後將同步更新 Google Sheets，且無法自動復原。`)) return;
   row.remove();
   refreshAreaCells();
   saveLong();
 });
-$('#addLong').addEventListener('click',()=>{
-  openDialog('新增管理事項',[
-    {name:'area',label:'面向',type:'select',options:areas.map(a=>({value:a.id,label:a.name})),value:areas[0]?.id||''},
-    {name:'item',label:'管理事項',value:''},
-    {name:'scope',label:'管理範疇',value:''},
-    {name:'frequency',label:'頻率',value:''},
-    {name:'method',label:'管理方式',value:''}
-  ],values=>{
-    const key=values.area;
-    const row=document.createElement('tr');row.className='area-'+key;
-    row.innerHTML=`<td class="area-cell"></td><td class="editable item" contenteditable="true"></td><td class="editable scope" contenteditable="true"></td><td class="editable frequency" contenteditable="true"></td><td class="editable method" contenteditable="true"></td><td class="editable status-note" contenteditable="true" data-placeholder="補充目前狀態…"></td><td class="row-actions"><button class="drag-handle" type="button" aria-label="拖曳排序" title="拖曳調整順序"></button><button class="delete" type="button">×</button></td>`;
-    row.querySelector('.item').textContent=values.item||'新增事項';row.querySelector('.scope').textContent=values.scope;row.querySelector('.frequency').textContent=values.frequency;row.querySelector('.method').textContent=values.method;
-    const group=$$('#longRows tr.area-'+key);if(group.length)group[group.length-1].after(row);else $('#longRows').append(row);
-    refreshAreaCells();saveLong();
+
+$('#addLong').addEventListener('click', () => {
+  openDialog('新增管理事項', [
+    { name: 'area', label: '面向', type: 'select', options: areas.map(a => ({ value: a.id, label: a.name })), value: areas[0]?.id || '' },
+    { name: 'item', label: '管理事項', value: '' },
+    { name: 'scope', label: '管理範疇', value: '' },
+    { name: 'frequency', label: '頻率', value: '' },
+    { name: 'method', label: '管理方式', value: '' }
+  ], values => {
+    const key = values.area;
+    const row = document.createElement('tr');
+    row.className = 'area-' + key;
+    row.innerHTML = `<td class="area-cell"></td><td class="editable item" contenteditable="true"></td><td class="editable scope" contenteditable="true"></td><td class="editable frequency" contenteditable="true"></td><td class="editable method" contenteditable="true"></td><td class="editable status-note" contenteditable="true" data-placeholder="補充目前狀態…"></td><td class="row-actions"><button class="drag-handle" type="button" aria-label="拖曳排序" title="拖曳調整順序"></button><button class="delete" type="button">×</button></td>`;
+    row.querySelector('.item').textContent = values.item || '新增事項';
+    row.querySelector('.scope').textContent = values.scope;
+    row.querySelector('.frequency').textContent = values.frequency;
+    row.querySelector('.method').textContent = values.method;
+    const group = $$('#longRows tr.area-' + key);
+    if (group.length) group[group.length - 1].after(row);
+    else $('#longRows').append(row);
+    refreshAreaCells();
+    saveLong();
   });
 });
-$('#manageAreas').addEventListener('click',openAreaManager);
-function openAreaManager(){
+
+$('#manageAreas').addEventListener('click', openAreaManager);
+function openAreaManager() {
   $('.dialog-actions .context-delete')?.remove();
-  $('#dialogTitle').textContent='管理面向';
-  const host=$('#dialogFields');host.innerHTML='';
-  const note=document.createElement('div');note.className='sub';note.textContent='可修改名稱、顏色及順序；刪除面向前，需先將其管理事項移至其他面向。';host.append(note);
-  areas.forEach((a,index)=>{
-    const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:1fr 54px auto auto auto;gap:7px;align-items:center;margin:10px 0';
-    const name=document.createElement('input');name.value=a.name;name.dataset.areaName=a.id;name.setAttribute('aria-label','面向名稱');name.style.cssText='min-width:0;border:1px solid #dfe5eb;border-radius:6px;padding:8px;font-size:12px';
-    const color=document.createElement('input');color.type='color';color.value=a.color;color.dataset.areaColor=a.id;color.style.cssText='width:50px;height:34px;border:1px solid #dfe5eb;border-radius:6px;background:#fff;padding:3px';
-    const up=document.createElement('button');up.className='secondary';up.textContent='↑';up.disabled=index===0;up.onclick=()=>{[areas[index-1],areas[index]]=[areas[index],areas[index-1]];openAreaManager()};
-    const down=document.createElement('button');down.className='secondary';down.textContent='↓';down.disabled=index===areas.length-1;down.onclick=()=>{[areas[index+1],areas[index]]=[areas[index],areas[index+1]];openAreaManager()};
-    const del=document.createElement('button');del.className='secondary';del.textContent='刪除';del.onclick=()=>deleteArea(a.id);
-    row.append(name,color,up,down,del);host.append(row);
+  $('#dialogTitle').textContent = '管理面向';
+  const host = $('#dialogFields');
+  host.innerHTML = '';
+  const note = document.createElement('div');
+  note.className = 'sub';
+  note.textContent = '可修改名稱、顏色及順序；刪除面向前，需先將其管理事項移至其他面向。';
+  host.append(note);
+  areas.forEach((a, index) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:grid;grid-template-columns:1fr 54px auto auto auto;gap:7px;align-items:center;margin:10px 0';
+    const name = document.createElement('input');
+    name.value = a.name;
+    name.dataset.areaName = a.id;
+    name.style.cssText = 'min-width:0;border:1px solid #dfe5eb;border-radius:6px;padding:8px;font-size:12px';
+    const color = document.createElement('input');
+    color.type = 'color';
+    color.value = a.color;
+    color.dataset.areaColor = a.id;
+    color.style.cssText = 'width:50px;height:34px;border:1px solid #dfe5eb;border-radius:6px;background:#fff;padding:3px';
+    const up = document.createElement('button');
+    up.className = 'secondary'; up.textContent = '↑'; up.disabled = index === 0;
+    up.onclick = () => { [areas[index - 1], areas[index]] = [areas[index], areas[index - 1]]; openAreaManager(); };
+    const down = document.createElement('button');
+    down.className = 'secondary'; down.textContent = '↓'; down.disabled = index === areas.length - 1;
+    down.onclick = () => { [areas[index + 1], areas[index]] = [areas[index], areas[index + 1]]; openAreaManager(); };
+    const del = document.createElement('button');
+    del.className = 'secondary'; del.textContent = '刪除';
+    del.onclick = () => deleteArea(a.id);
+    row.append(name, color, up, down, del);
+    host.append(row);
   });
-  const add=document.createElement('button');add.className='secondary';add.textContent='＋ 新增面向';add.style.marginTop='8px';add.onclick=()=>addArea();host.append(add);
-  $('#dialogSave').textContent='儲存設定';dialogSubmit=()=>{
-    areas.forEach(a=>{const n=host.querySelector(`[data-area-name="${a.id}"]`);const c=host.querySelector(`[data-area-color="${a.id}"]`);if(n&&n.value.trim())a.name=n.value.trim();if(c)a.color=c.value;});
-    areas.forEach((a,i)=>a.sort=i+1);refreshAreaCells();saveLong();scheduleCloudSave();closeDialog();
+  const add = document.createElement('button');
+  add.className = 'secondary'; add.textContent = '＋ 新增面向'; add.style.marginTop = '8px';
+  add.onclick = () => addArea();
+  host.append(add);
+  $('#dialogSave').textContent = '儲存設定';
+  dialogSubmit = () => {
+    areas.forEach(a => {
+      const n = host.querySelector(`[data-area-name="${a.id}"]`);
+      const c = host.querySelector(`[data-area-color="${a.id}"]`);
+      if (n && n.value.trim()) a.name = n.value.trim();
+      if (c) a.color = c.value;
+    });
+    areas.forEach((a, i) => a.sort = i + 1);
+    refreshAreaCells();
+    saveLong();
+    closeDialog();
   };
   $('#dialogBackdrop').classList.add('open');
 }
-function addArea(){
-  openDialog('新增面向',[
-    {name:'name',label:'面向名稱',value:''},
-    {name:'color',label:'面向顏色',type:'color',value:'#6688aa'}
-  ],v=>{
-    if(!v.name.trim())return;
-    const id='area'+Date.now().toString(36);
-    areas.push({id,name:v.name.trim(),color:v.color||'#6688aa',sort:areas.length+1});
-    refreshAreaCells();saveLong();scheduleCloudSave();openAreaManager();
+
+function addArea() {
+  openDialog('新增面向', [
+    { name: 'name', label: '面向名稱', value: '' },
+    { name: 'color', label: '面向顏色', type: 'color', value: '#6688aa' }
+  ], v => {
+    if (!v.name.trim()) return;
+    const id = 'area' + Date.now().toString(36);
+    areas.push({ id, name: v.name.trim(), color: v.color || '#6688aa', sort: areas.length + 1 });
+    refreshAreaCells();
+    saveLong();
+    openAreaManager();
   });
 }
-function deleteArea(id){
-  if(areas.length<=1){alert('至少需要保留一個面向。');return;}
-  const choices=areas.filter(a=>a.id!==id);
-  const affected=$$('#longRows tr.area-'+id);
-  const finishDelete=targetId=>{
-    if(targetId)affected.forEach(row=>{row.classList.remove('area-'+id);row.classList.add('area-'+targetId);});
-    areas=areas.filter(a=>a.id!==id);refreshAreaCells();saveLong();scheduleCloudSave();openAreaManager();
+
+function deleteArea(id) {
+  if (areas.length <= 1) { alert('至少需要保留一個面向。'); return; }
+  const choices = areas.filter(a => a.id !== id);
+  const affected = $$('#longRows tr.area-' + id);
+  const finishDelete = targetId => {
+    if (targetId) affected.forEach(row => { row.classList.remove('area-' + id); row.classList.add('area-' + targetId); });
+    areas = areas.filter(a => a.id !== id);
+    refreshAreaCells();
+    saveLong();
+    openAreaManager();
   };
-  if(!affected.length){if(confirm('確定刪除此面向？'))finishDelete('');return;}
-  openDialog('移轉管理事項',[
-    {name:'target',label:`「${areaById(id).name}」底下有 ${affected.length} 筆管理事項，請選擇移入面向`,type:'select',value:choices[0].id,options:choices.map(a=>({value:a.id,label:a.name}))}
-  ],v=>{if(confirm(`確定將 ${affected.length} 筆管理事項移至「${areaById(v.target).name}」，並刪除此面向嗎？`))finishDelete(v.target);else openAreaManager();});
-}
-
-let dragging=null,pointerId=null;
-$('#longRows').addEventListener('pointerdown',e=>{
-  const handle=e.target.closest('.drag-handle');if(!handle||e.button!==0)return;
-  dragging=handle.closest('tr');pointerId=e.pointerId;dragging.classList.add('dragging');e.preventDefault();
-});
-document.addEventListener('pointermove',e=>{
-  if(!dragging||e.pointerId!==pointerId)return;
-  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('#longRows tr');
-  if(!target||target===dragging)return;
-  const area=[...dragging.classList].find(c=>c.startsWith('area-'));
-  if(!area||!target.classList.contains(area))return;
-  const r=target.getBoundingClientRect();
-  if(e.clientY<r.top+r.height/2)target.before(dragging);else target.after(dragging);
-  e.preventDefault();
-},{passive:false});
-function finishDrag(){if(!dragging)return;dragging.classList.remove('dragging');dragging=null;pointerId=null;refreshAreaCells();saveLong();}
-document.addEventListener('pointerup',finishDrag);document.addEventListener('pointercancel',finishDrag);
-
-let dialogSubmit=null;
-function openDialog(title,fields,onSave){
-  $('.dialog-actions .context-delete')?.remove();
-  $('#dialogTitle').textContent=title;$('#dialogSave').textContent='儲存';$('#dialogFields').innerHTML='';
-  fields.forEach(f=>{
-    const wrap=document.createElement('div');wrap.className='field';
-    const label=document.createElement('label');label.textContent=f.label;wrap.append(label);
-    let input;
-    if(f.type==='select'){input=document.createElement('select');f.options.forEach(o=>{const op=document.createElement('option');op.value=o.value;op.textContent=o.label;input.append(op)});}
-    else{input=document.createElement('input');input.type=f.type||'text';}
-    input.name=f.name;input.value=f.value??'';wrap.append(input);$('#dialogFields').append(wrap);
+  if (!affected.length) {
+    if (confirm('確定刪除此面向？')) finishDelete('');
+    return;
+  }
+  openDialog('移轉管理事項', [
+    { name: 'target', label: `「${areaById(id).name}」底下有 ${affected.length} 筆管理事項，請選擇移入面向`, type: 'select', value: choices[0].id, options: choices.map(a => ({ value: a.id, label: a.name })) }
+  ], v => {
+    if (confirm(`確定將 ${affected.length} 筆管理事項移至「${areaById(v.target).name}」，並刪除此面向嗎？`)) finishDelete(v.target);
+    else openAreaManager();
   });
-  dialogSubmit=onSave;$('#dialogBackdrop').classList.add('open');
 }
-function closeDialog(){$('#dialogBackdrop').classList.remove('open');dialogSubmit=null;}
-$('#dialogCancel').onclick=closeDialog;
-$('#dialogSave').onclick=()=>{if(!dialogSubmit)return;const values={};$$('#dialogFields [name]').forEach(i=>values[i.name]=i.value);const fn=dialogSubmit;closeDialog();fn(values)};
-$('#dialogBackdrop').addEventListener('click',e=>{if(e.target.id==='dialogBackdrop')closeDialog()});
 
-const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
-let year=2026;
-let annualData={};
-function saveAnnual(){scheduleCloudSave();}
-function getAnnualEntryDate(dateText, entryYear, entryMonth){
-  const value=String(dateText||'').trim();
-  let match=value.match(/^(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})$/);
-  if(match)return new Date(Number(match[1]),Number(match[2])-1,Number(match[3]));
-  match=value.match(/^(\d{1,2})[\/.-](\d{1,2})$/);
-  if(!match)match=value.match(/^(\d{1,2})月(\d{1,2})日?$/);
-  if(match)return new Date(entryYear,Number(match[1])-1,Number(match[2]));
-  if(/^\d{1,2}月?$/.test(value))return new Date(entryYear,entryMonth-1,1);
+let dragging = null, pointerId = null;
+$('#longRows').addEventListener('pointerdown', e => {
+  const handle = e.target.closest('.drag-handle');
+  if (!handle || e.button !== 0) return;
+  dragging = handle.closest('tr');
+  pointerId = e.pointerId;
+  dragging.classList.add('dragging');
+  e.preventDefault();
+});
+document.addEventListener('pointermove', e => {
+  if (!dragging || e.pointerId !== pointerId) return;
+  const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('#longRows tr');
+  if (!target || target === dragging) return;
+  const area = [...dragging.classList].find(c => c.startsWith('area-'));
+  if (!area || !target.classList.contains(area)) return;
+  const r = target.getBoundingClientRect();
+  if (e.clientY < r.top + r.height / 2) target.before(dragging);
+  else target.after(dragging);
+  e.preventDefault();
+}, { passive: false });
+function finishDrag() {
+  if (!dragging) return;
+  dragging.classList.remove('dragging');
+  dragging = null;
+  pointerId = null;
+  refreshAreaCells();
+  saveLong();
+}
+document.addEventListener('pointerup', finishDrag);
+document.addEventListener('pointercancel', finishDrag);
+
+let dialogSubmit = null;
+function openDialog(title, fields, onSave) {
+  $('.dialog-actions .context-delete')?.remove();
+  $('#dialogTitle').textContent = title;
+  $('#dialogSave').textContent = '儲存';
+  $('#dialogFields').innerHTML = '';
+  fields.forEach(f => {
+    const wrap = document.createElement('div'); wrap.className = 'field';
+    const label = document.createElement('label'); label.textContent = f.label; wrap.append(label);
+    let input;
+    if (f.type === 'select') {
+      input = document.createElement('select');
+      f.options.forEach(o => { const op = document.createElement('option'); op.value = o.value; op.textContent = o.label; input.append(op); });
+    } else {
+      input = document.createElement('input');
+      input.type = f.type || 'text';
+    }
+    input.name = f.name;
+    input.value = f.value ?? '';
+    wrap.append(input);
+    $('#dialogFields').append(wrap);
+  });
+  dialogSubmit = onSave;
+  $('#dialogBackdrop').classList.add('open');
+}
+function closeDialog() { $('#dialogBackdrop').classList.remove('open'); dialogSubmit = null; }
+$('#dialogCancel').onclick = closeDialog;
+$('#dialogSave').onclick = () => {
+  if (!dialogSubmit) return;
+  const values = {};
+  $$('#dialogFields [name]').forEach(i => values[i.name] = i.value);
+  const fn = dialogSubmit;
+  closeDialog();
+  fn(values);
+};
+$('#dialogBackdrop').addEventListener('click', e => { if (e.target.id === 'dialogBackdrop') closeDialog(); });
+
+/* Annual Notes */
+const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+let year = 2026;
+let annualData = {};
+function saveAnnual() { scheduleCloudSave(); }
+
+function getAnnualEntryDate(dateText, entryYear, entryMonth) {
+  const value = String(dateText || '').trim();
+  let match = value.match(/^(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})$/);
+  if (match) return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  match = value.match(/^(\d{1,2})[\/.-](\d{1,2})$/);
+  if (!match) match = value.match(/^(\d{1,2})月(\d{1,2})日?$/);
+  if (match) return new Date(entryYear, Number(match[1]) - 1, Number(match[2]));
+  if (/^\d{1,2}月?$/.test(value)) return new Date(entryYear, entryMonth - 1, 1);
   return null;
 }
-function renderAnnual(){
-  $('#yearLabel').textContent=year+' 年';const grid=$('#monthGrid');grid.innerHTML='';
-  const today=new Date();today.setHours(0,0,0,0);
-  monthNames.forEach((name,idx)=>{
-    const card=document.createElement('div');card.className='month-card '+(['palette-blue','palette-blue','palette-blue','palette-green','palette-green','palette-green','palette-gold','palette-gold','palette-gold','palette-rust','palette-rust','palette-rust'][idx]);card.dataset.month=idx+1;
-    const entries=(annualData[year]||{})[idx+1]||[];
-    card.innerHTML=`<div class="month-head"><span class="month-name">${name}</span><span class="month-num">${String(idx+1).padStart(2,'0')}</span></div><div class="month-items"></div>`;
-    const box=card.querySelector('.month-items');
-    if(entries.length){
-      const sortedEntries=entries.map((entry,originalIndex)=>({entry,originalIndex}))
-        .sort((a,b)=>{
-          const da=getAnnualEntryDate(a.entry.date,year,idx+1);
-          const db=getAnnualEntryDate(b.entry.date,year,idx+1);
-          const ta=da?da.getTime():Number.MAX_SAFE_INTEGER;
-          const tb=db?db.getTime():Number.MAX_SAFE_INTEGER;
-          return ta-tb || a.originalIndex-b.originalIndex;
+
+function renderAnnual() {
+  $('#yearLabel').textContent = year + ' 年';
+  const grid = $('#monthGrid');
+  grid.innerHTML = '';
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  monthNames.forEach((name, idx) => {
+    const palette = ['palette-blue', 'palette-blue', 'palette-blue', 'palette-green', 'palette-green', 'palette-green', 'palette-gold', 'palette-gold', 'palette-gold', 'palette-rust', 'palette-rust', 'palette-rust'][idx];
+    const card = document.createElement('div');
+    card.className = 'month-card ' + palette;
+    card.dataset.month = idx + 1;
+    const entries = (annualData[year] || {})[idx + 1] || [];
+    card.innerHTML = `<div class="month-head"><span class="month-name">${name}</span><span class="month-num">${String(idx + 1).padStart(2, '0')}</span></div><div class="month-items"></div>`;
+    const box = card.querySelector('.month-items');
+    if (entries.length) {
+      const sorted = entries.map((entry, originalIndex) => ({ entry, originalIndex }))
+        .sort((a, b) => {
+          const da = getAnnualEntryDate(a.entry.date, year, idx + 1);
+          const db = getAnnualEntryDate(b.entry.date, year, idx + 1);
+          return (da ? da.getTime() : Number.MAX_SAFE_INTEGER) - (db ? db.getTime() : Number.MAX_SAFE_INTEGER) || a.originalIndex - b.originalIndex;
         });
-      sortedEntries.forEach(({entry,originalIndex})=>{
-        const line=document.createElement('div');
-        const entryDate=getAnnualEntryDate(entry.date,year,idx+1);
-        line.className='month-entry '+(entryDate&&entryDate<today?'is-past':'is-current-or-future');
-        line.title='點擊編輯記事';
-        line.style.cursor='pointer';
-        const time=document.createElement('time');time.textContent=entry.date?`${entry.date}`:`${idx+1}月`;
-        const txt=document.createElement('span');txt.textContent=entry.text;
-        line.append(time,txt);
-        line.addEventListener('click',e=>{e.stopPropagation();editAnnual(idx+1,originalIndex)});
+      sorted.forEach(({ entry, originalIndex }) => {
+        const line = document.createElement('div');
+        const entryDate = getAnnualEntryDate(entry.date, year, idx + 1);
+        line.className = 'month-entry ' + (entryDate && entryDate < today ? 'is-past' : 'is-current-or-future');
+        line.title = '點擊編輯記事';
+        line.style.cursor = 'pointer';
+        const time = document.createElement('time');
+        time.textContent = entry.date ? `${entry.date}` : `${idx + 1}月`;
+        const txt = document.createElement('span');
+        txt.textContent = entry.text;
+        line.append(time, txt);
+        line.addEventListener('click', e => { e.stopPropagation(); editAnnual(idx + 1, originalIndex); });
         box.append(line);
       });
-    }else{const empty=document.createElement('div');empty.className='month-empty';empty.textContent='點擊空白處新增記事';box.append(empty);}
-    card.addEventListener('click',()=>editAnnual(idx+1,null));
+    } else {
+      const empty = document.createElement('div');
+      empty.className = 'month-empty';
+      empty.textContent = '點擊空白處新增記事';
+      box.append(empty);
+    }
+    card.addEventListener('click', () => editAnnual(idx + 1, null));
     grid.append(card);
   });
 }
-function editAnnual(month,entryIndex=null){
-  const entries=(annualData[year]||{})[month]||[];
-  const isEditing=entryIndex!==null && entryIndex>=0 && entryIndex<entries.length;
-  const current=isEditing?entries[entryIndex]:{date:'',text:''};
-  openDialog(isEditing?`${year} 年 ${month} 月｜編輯記事`:`${year} 年 ${month} 月｜新增記事`,[
-    {name:'date',label:'日期（例如 4/16）',value:current.date||''},
-    {name:'text',label:'記事內容',value:current.text||''}
-  ],v=>{
-    if(!v.text.trim())return;
-    if(!annualData[year])annualData[year]={};
-    if(!annualData[year][month])annualData[year][month]=[];
-    const updated={date:v.date.trim()||`${month}月`,text:v.text.trim()};
-    if(isEditing)annualData[year][month][entryIndex]=updated;
+
+function editAnnual(month, entryIndex = null) {
+  const entries = (annualData[year] || {})[month] || [];
+  const isEditing = entryIndex !== null && entryIndex >= 0 && entryIndex < entries.length;
+  const current = isEditing ? entries[entryIndex] : { date: '', text: '' };
+  openDialog(isEditing ? `${year} 年 ${month} 月｜編輯記事` : `${year} 年 ${month} 月｜新增記事`, [
+    { name: 'date', label: '日期（例如 4/16）', value: current.date || '' },
+    { name: 'text', label: '記事內容', value: current.text || '' }
+  ], v => {
+    if (!v.text.trim()) return;
+    if (!annualData[year]) annualData[year] = {};
+    if (!annualData[year][month]) annualData[year][month] = [];
+    const updated = { date: v.date.trim() || `${month}月`, text: v.text.trim() };
+    if (isEditing) annualData[year][month][entryIndex] = updated;
     else annualData[year][month].push(updated);
-    saveAnnual();renderAnnual();
+    saveAnnual();
+    renderAnnual();
   });
-  if(isEditing){
-    const del=document.createElement('button');
-    del.className='secondary context-delete';del.type='button';del.textContent='刪除記事';del.style.marginRight='auto';
-    del.onclick=()=>{
-      if(!confirm('確定要刪除這筆年度記事嗎？'))return;
-      const list=annualData[year][month];
-      list.splice(entryIndex,1);
-      if(list.length===0)delete annualData[year][month];
-      if(Object.keys(annualData[year]).length===0)delete annualData[year];
-      closeDialog();saveAnnual();renderAnnual();
+  if (isEditing) {
+    const del = document.createElement('button');
+    del.className = 'secondary context-delete';
+    del.type = 'button';
+    del.textContent = '刪除記事';
+    del.style.marginRight = 'auto';
+    del.onclick = () => {
+      if (!confirm('確定要刪除這筆年度記事嗎？')) return;
+      const list = annualData[year][month];
+      list.splice(entryIndex, 1);
+      if (list.length === 0) delete annualData[year][month];
+      if (Object.keys(annualData[year]).length === 0) delete annualData[year];
+      closeDialog();
+      saveAnnual();
+      renderAnnual();
     };
     $('.dialog-actions').prepend(del);
   }
 }
-$('#prevYear').onclick=()=>{year--;renderAnnual()};
-$('#nextYear').onclick=()=>{year++;renderAnnual()};
+
+$('#prevYear').onclick = () => { year--; renderAnnual(); };
+$('#nextYear').onclick = () => { year++; renderAnnual(); };
 renderAnnual();
 
-const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const HOUR_START=7,HOUR_END=24,STEP=30,PIXELS_PER_STEP=18;
-let weekEvents=[];
-function saveWeek(){scheduleCloudSave();}
-function toMin(t){const [h,m]=t.split(':').map(Number);return h*60+m}
-function renderWeek(){
-  const grid=$('#weekGrid');grid.innerHTML='';
-  const blank=document.createElement('div');blank.className='week-head';blank.textContent='Time';grid.append(blank);
-  days.forEach(d=>{const h=document.createElement('div');h.className='week-head';h.textContent=d;grid.append(h)});
-  const axis=document.createElement('div');axis.className='time-axis';
-  for(let hour=HOUR_START;hour<=HOUR_END;hour++){
-    if(hour===HOUR_END)continue;
-    const label=document.createElement('div');label.className='time-label';label.style.top=((hour-HOUR_START)*36)+'px';label.textContent=`${String(hour).padStart(2,'0')}:00`;axis.append(label);
+/* Weekly Schedule */
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const HOUR_START = 7, HOUR_END = 24, PIXELS_PER_STEP = 18;
+let weekEvents = [];
+function saveWeek() { scheduleCloudSave(); }
+function toMin(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
+function formatTime(mins) { return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`; }
+
+function renderWeek() {
+  const grid = $('#weekGrid');
+  grid.innerHTML = '';
+  const blank = document.createElement('div'); blank.className = 'week-head'; blank.textContent = 'Time'; grid.append(blank);
+  days.forEach(d => { const h = document.createElement('div'); h.className = 'week-head'; h.textContent = d; grid.append(h); });
+  const axis = document.createElement('div'); axis.className = 'time-axis';
+  for (let hour = HOUR_START; hour < HOUR_END; hour++) {
+    const label = document.createElement('div');
+    label.className = 'time-label';
+    label.style.top = ((hour - HOUR_START) * 36) + 'px';
+    label.textContent = `${String(hour).padStart(2, '0')}:00`;
+    axis.append(label);
   }
   grid.append(axis);
-  const now=new Date();
-  const todayIndex=(now.getDay()+6)%7;
-  days.forEach((d,day)=>{
-    const col=document.createElement('div');col.className='day-column'+(day>=5?' weekend':'')+(day===todayIndex?' today':'');col.dataset.day=day;
-    col.addEventListener('click',e=>{
-      if(e.target.closest('.week-event'))return;
-      const rect=col.getBoundingClientRect();
-      const slot=Math.max(0,Math.min(33,Math.floor((e.clientY-rect.top)/PIXELS_PER_STEP)));
-      const start=HOUR_START*60+slot*30;
-      editWeek(null,{day,start:formatTime(start),end:formatTime(Math.min(start+60,HOUR_END*60))});
+  const now = new Date();
+  const todayIndex = (now.getDay() + 6) % 7;
+  days.forEach((d, day) => {
+    const col = document.createElement('div');
+    col.className = 'day-column' + (day >= 5 ? ' weekend' : '') + (day === todayIndex ? ' today' : '');
+    col.dataset.day = day;
+    col.addEventListener('click', e => {
+      if (e.target.closest('.week-event')) return;
+      const rect = col.getBoundingClientRect();
+      const slot = Math.max(0, Math.min(33, Math.floor((e.clientY - rect.top) / PIXELS_PER_STEP)));
+      const start = HOUR_START * 60 + slot * 30;
+      editWeek(null, { day, start: formatTime(start), end: formatTime(Math.min(start + 60, HOUR_END * 60)) });
     });
     grid.append(col);
   });
   updateNowIndicator();
-  weekEvents.forEach((ev,index)=>{
-    const col=grid.querySelector(`.day-column[data-day="${ev.day}"]`);
-    if(!col)return;
-    const top=(toMin(ev.start)-HOUR_START*60)/30*PIXELS_PER_STEP;
-    const height=(toMin(ev.end)-toMin(ev.start))/30*PIXELS_PER_STEP;
-    const el=document.createElement('div');el.className='week-event'+(height<=PIXELS_PER_STEP?' short-event':'');el.style.top=`${top}px`;el.style.height=`${Math.max(height-2,1)}px`;el.style.background=ev.color;
-    el.innerHTML=`<div><div>${escapeHtml(ev.title)}</div><div class="event-time">${ev.start}–${ev.end}</div></div>`;
-    el.addEventListener('click',e=>{e.stopPropagation();editWeek(index,ev)});
+  weekEvents.forEach((ev, index) => {
+    const col = grid.querySelector(`.day-column[data-day="${ev.day}"]`);
+    if (!col) return;
+    const top = (toMin(ev.start) - HOUR_START * 60) / 30 * PIXELS_PER_STEP;
+    const height = (toMin(ev.end) - toMin(ev.start)) / 30 * PIXELS_PER_STEP;
+    const el = document.createElement('div');
+    el.className = 'week-event' + (height <= PIXELS_PER_STEP ? ' short-event' : '');
+    el.style.top = `${top}px`;
+    el.style.height = `${Math.max(height - 2, 1)}px`;
+    el.style.background = ev.color;
+    el.innerHTML = `<div><div>${escapeHtml(ev.title)}</div><div class="event-time">${ev.start}–${ev.end}</div></div>`;
+    el.addEventListener('click', e => { e.stopPropagation(); editWeek(index, ev); });
     col.append(el);
   });
 }
-function updateNowIndicator(){
-  $$('.now-indicator').forEach(el=>el.remove());
-  const now=new Date();
-  const day=(now.getDay()+6)%7;
-  const minutes=now.getHours()*60+now.getMinutes();
-  const start=HOUR_START*60,end=HOUR_END*60;
-  if(minutes<start||minutes>end)return;
-  const col=$(`.day-column[data-day="${day}"]`);
-  if(!col)return;
-  const marker=document.createElement('div');
-  marker.className='now-indicator';
-  marker.style.top=`${(minutes-start)/30*PIXELS_PER_STEP}px`;
-  const label=document.createElement('span');
-  label.className='now-indicator-label';
-  label.textContent=`${formatTime(minutes)}`;
+
+function updateNowIndicator() {
+  $$('.now-indicator').forEach(el => el.remove());
+  const now = new Date();
+  const day = (now.getDay() + 6) % 7;
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  const start = HOUR_START * 60, end = HOUR_END * 60;
+  if (minutes < start || minutes > end) return;
+  const col = $(`.day-column[data-day="${day}"]`);
+  if (!col) return;
+  const marker = document.createElement('div');
+  marker.className = 'now-indicator';
+  marker.style.top = `${(minutes - start) / 30 * PIXELS_PER_STEP}px`;
+  const label = document.createElement('span');
+  label.className = 'now-indicator-label';
+  label.textContent = formatTime(minutes);
   marker.append(label);
   col.append(marker);
 }
-function formatTime(mins){return `${String(Math.floor(mins/60)).padStart(2,'0')}:${String(mins%60).padStart(2,'0')}`}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function editWeek(index,ev={}){
-  openDialog(index===null?'新增每週活動':'編輯每週活動',[
-    {name:'day',label:'星期',type:'select',value:String(ev.day??0),options:days.map((d,i)=>({value:String(i),label:d}))},
-    {name:'title',label:'活動名稱',value:ev.title||''},
-    {name:'start',label:'開始時間',type:'time',value:ev.start||'09:00'},
-    {name:'end',label:'結束時間',type:'time',value:ev.end||'10:00'},
-    {name:'color',label:'顏色',type:'color',value:ev.color||'#a9c8d8'}
-  ],v=>{
-    if(!v.title.trim()||toMin(v.end)<=toMin(v.start))return;
-    const item={day:Number(v.day),title:v.title.trim(),start:v.start,end:v.end,color:v.color};
-    if(index===null)weekEvents.push(item);else weekEvents[index]=item;
-    saveWeek();renderWeek();
+
+function editWeek(index, ev = {}) {
+  openDialog(index === null ? '新增每週活動' : '編輯每週活動', [
+    { name: 'day', label: '星期', type: 'select', value: String(ev.day ?? 0), options: days.map((d, i) => ({ value: String(i), label: d })) },
+    { name: 'title', label: '活動名稱', value: ev.title || '' },
+    { name: 'start', label: '開始時間', type: 'time', value: ev.start || '09:00' },
+    { name: 'end', label: '結束時間', type: 'time', value: ev.end || '10:00' },
+    { name: 'color', label: '顏色', type: 'color', value: ev.color || '#a9c8d8' }
+  ], v => {
+    if (!v.title.trim() || toMin(v.end) <= toMin(v.start)) return;
+    const item = { day: Number(v.day), title: v.title.trim(), start: v.start, end: v.end, color: v.color };
+    if (index === null) weekEvents.push(item);
+    else weekEvents[index] = item;
+    saveWeek();
+    renderWeek();
   });
-  if(index!==null){
-    const del=document.createElement('button');del.className='secondary';del.textContent='刪除活動';del.style.marginRight='auto';
-    del.onclick=()=>{weekEvents.splice(index,1);closeDialog();saveWeek();renderWeek()};
+  if (index !== null) {
+    const del = document.createElement('button');
+    del.className = 'secondary context-delete';
+    del.type = 'button';
+    del.textContent = '刪除活動';
+    del.style.marginRight = 'auto';
+    del.onclick = () => { weekEvents.splice(index, 1); closeDialog(); saveWeek(); renderWeek(); };
     $('.dialog-actions').prepend(del);
   }
 }
-$('#addWeek').onclick=()=>editWeek(null,{day:0,start:'09:00',end:'10:00'});
-renderWeek();
-setInterval(()=>{
-  const now=new Date();
-  const today=(now.getDay()+6)%7;
-  $$('.day-column').forEach((col,i)=>col.classList.toggle('today',i===today));
-  updateNowIndicator();
-},30*60*1000);
 
-let cloudReady=false;
-let cloudSaveTimer=null;
-let cloudSaveWatchdog=null;
-let cloudLoadWatchdog=null;
-let cloudDatabaseUrl='';
-let cloudSavePending=false;
-let cloudSaveInFlight=false;
-let cloudDataSignature='';
-let cloudRefreshInFlight=false;
-function getLongRowsForCloud(){
-  return $$('#longRows tr').map((row,index)=>({
-    area:([...row.classList].find(c=>c.startsWith('area-'))||'area-'+(areas[0]?.id||'career')).replace('area-',''),
-    item:row.querySelector('.item')?.textContent.trim()||'',
-    scope:row.querySelector('.scope')?.textContent.trim()||'',
-    frequency:row.querySelector('.frequency')?.textContent.trim()||'',
-    method:row.querySelector('.method')?.textContent.trim()||'',
-    status:row.querySelector('.status-note')?.textContent.trim()||'',
-    sort:index+1
+$('#addWeek').onclick = () => editWeek(null, { day: 0, start: '09:00', end: '10:00' });
+renderWeek();
+setInterval(() => {
+  const now = new Date();
+  const today = (now.getDay() + 6) % 7;
+  $$('.day-column').forEach((col, i) => col.classList.toggle('today', i === today));
+  updateNowIndicator();
+}, 30 * 60 * 1000);
+
+/* Cloud Sync (Google Apps Script) */
+let cloudReady = false;
+let cloudSaveTimer = null;
+let cloudSaveWatchdog = null;
+let cloudLoadWatchdog = null;
+let cloudSavePending = false;
+let cloudSaveInFlight = false;
+
+function getLongRowsForCloud() {
+  return $$('#longRows tr').map((row, index) => ({
+    area: ([...row.classList].find(c => c.startsWith('area-')) || 'area-' + (areas[0]?.id || 'career')).replace('area-', ''),
+    item: row.querySelector('.item')?.textContent.trim() || '',
+    scope: row.querySelector('.scope')?.textContent.trim() || '',
+    frequency: row.querySelector('.frequency')?.textContent.trim() || '',
+    method: row.querySelector('.method')?.textContent.trim() || '',
+    status: row.querySelector('.status-note')?.textContent.trim() || '',
+    sort: index + 1
   }));
 }
-function escapeAttr(value){return escapeHtml(value??'');}
-function renderLongRows(rows){
-  const body=$('#longRows');body.innerHTML='';
-  rows.forEach(r=>{
-    const area=String(r[0]??r.area??'career').replace(/^area-/,'');
-    const item=r[1]??r.item??'',scope=r[2]??r.scope??'',frequency=r[3]??r.frequency??'',method=r[4]??r.method??'',status=r[5]??r.status??'';
-    const tr=document.createElement('tr');tr.className='area-'+area;
-    tr.innerHTML='<td class="area-cell"></td><td class="editable item" contenteditable="true"></td><td class="editable scope" contenteditable="true"></td><td class="editable frequency" contenteditable="true"></td><td class="editable method" contenteditable="true"></td><td class="editable status-note" contenteditable="true" data-placeholder="補充目前狀態…"></td><td class="row-actions"><button class="drag-handle" type="button" aria-label="拖曳排序" title="拖曳調整順序"></button><button aria-label="刪除" class="delete" type="button">×</button></td>';
-    ['.item','.scope','.frequency','.method','.status-note'].forEach((sel,i)=>tr.querySelector(sel).textContent=[item,scope,frequency,method,status][i]);
+
+function renderLongRows(rows) {
+  const body = $('#longRows');
+  body.innerHTML = '';
+  rows.forEach(r => {
+    const area = String(r[0] ?? r.area ?? 'career').replace(/^area-/, '');
+    const vals = [r[1] ?? '', r[2] ?? '', r[3] ?? '', r[4] ?? '', r[5] ?? ''];
+    const tr = document.createElement('tr');
+    tr.className = 'area-' + area;
+    tr.innerHTML = '<td class="area-cell"></td><td class="editable item" contenteditable="true"></td><td class="editable scope" contenteditable="true"></td><td class="editable frequency" contenteditable="true"></td><td class="editable method" contenteditable="true"></td><td class="editable status-note" contenteditable="true" data-placeholder="補充目前狀態…"></td><td class="row-actions"><button class="drag-handle" type="button" aria-label="拖曳排序" title="拖曳調整順序"></button><button aria-label="刪除" class="delete" type="button">×</button></td>';
+    ['.item', '.scope', '.frequency', '.method', '.status-note'].forEach((sel, i) => tr.querySelector(sel).textContent = vals[i]);
     body.append(tr);
   });
   refreshAreaCells();
 }
-function annualRowsForCloud(){
-  const rows=[];Object.keys(annualData||{}).sort().forEach(y=>Object.keys(annualData[y]||{}).sort((a,b)=>Number(a)-Number(b)).forEach(m=>(annualData[y][m]||[]).forEach((e,i)=>rows.push([Number(y),Number(m),e.date||'',e.text||'',i+1]))));return rows;
+
+function annualRowsForCloud() {
+  const rows = [];
+  Object.keys(annualData || {}).sort().forEach(y => {
+    Object.keys(annualData[y] || {}).sort((a, b) => Number(a) - Number(b)).forEach(m => {
+      (annualData[y][m] || []).forEach((e, i) => rows.push([Number(y), Number(m), e.date || '', e.text || '', i + 1]));
+    });
+  });
+  return rows;
 }
-function weeklyRowsForCloud(){return (weekEvents||[]).map((e,i)=>[Number(e.day),e.start,e.end,e.title,e.color,i+1]);}
-function annualFromRows(rows){const out={};(rows||[]).forEach(r=>{const y=String(r[0]),m=String(r[1]);if(!out[y])out[y]={};if(!out[y][m])out[y][m]=[];out[y][m].push({date:String(r[2]??''),text:String(r[3]??'')});});return out;}
-function weeklyFromRows(rows){return (rows||[]).map(r=>({day:Number(r[0]),start:String(r[1]),end:String(r[2]),title:String(r[3]),color:String(r[4])}));}
-function setCloudSaveStatus(message, state='normal'){
-  const colors={normal:'#9aa2ad',saving:'#42627f',ok:'#4b7a6b',error:'#b34e58'};
-  ['#saveLong','#annualSave','#weeklySave'].forEach(sel=>{
-    const el=$(sel);
-    if(!el)return;
-    el.textContent=message;
-    el.style.color=colors[state]||colors.normal;
-    el.classList.toggle('can-retry',state==='error');
+
+function weeklyRowsForCloud() {
+  return (weekEvents || []).map((e, i) => [Number(e.day), e.start, e.end, e.title, e.color, i + 1]);
+}
+
+function annualFromRows(rows) {
+  const out = {};
+  (rows || []).forEach(r => {
+    const y = String(r[0]), m = String(r[1]);
+    if (!out[y]) out[y] = {};
+    if (!out[y][m]) out[y][m] = [];
+    out[y][m].push({ date: String(r[2] ?? ''), text: String(r[3] ?? '') });
+  });
+  return out;
+}
+
+function weeklyFromRows(rows) {
+  return (rows || []).map(r => ({ day: Number(r[0]), start: String(r[1]), end: String(r[2]), title: String(r[3]), color: String(r[4]) }));
+}
+
+function setCloudSaveStatus(message, state = 'normal') {
+  const colors = { normal: '#9aa2ad', saving: '#42627f', ok: '#4b7a6b', error: '#b34e58' };
+  ['#saveLong', '#annualSave', '#weeklySave'].forEach(sel => {
+    const el = $(sel);
+    if (!el) return;
+    el.textContent = message;
+    el.style.color = colors[state] || colors.normal;
+    el.classList.toggle('can-retry', state === 'error');
   });
 }
-['#saveLong','#annualSave','#weeklySave'].forEach(sel=>{
-  const el=$(sel);
-  if(!el)return;
-  el.addEventListener('click',()=>{
-    if(!el.classList.contains('can-retry'))return;
-    if(!cloudReady){
+
+['#saveLong', '#annualSave', '#weeklySave'].forEach(sel => {
+  const el = $(sel);
+  if (!el) return;
+  el.addEventListener('click', () => {
+    if (!el.classList.contains('can-retry')) return;
+    if (!cloudReady) {
       startCloudLoadWatchdog();
-      setCloudSaveStatus('重新連線 Google Sheets 中…','saving');
-      loadCloudData(false,0);
-    }else{
+      setCloudSaveStatus('重新連線 Google Sheets 中…', 'saving');
+      loadCloudData();
+    } else {
       scheduleCloudSave();
     }
   });
 });
-function buildCloudPayload(){
+
+function buildCloudPayload() {
   return {
-    long:getLongRowsForCloud().map(r=>[r.area,r.item,r.scope,r.frequency,r.method,r.status,r.sort]),
-    annual:annualRowsForCloud(),
-    weekly:weeklyRowsForCloud(),
-    areas:areaRowsForCloud()
+    long: getLongRowsForCloud().map(r => [r.area, r.item, r.scope, r.frequency, r.method, r.status, r.sort]),
+    annual: annualRowsForCloud(),
+    weekly: weeklyRowsForCloud(),
+    areas: areaRowsForCloud()
   };
 }
-function gasFetch(url, options={}){
-  return fetch(url, options);
-}
-function startCloudLoadWatchdog(){
+
+function startCloudLoadWatchdog() {
   clearTimeout(cloudLoadWatchdog);
-  cloudLoadWatchdog=setTimeout(()=>{
-    if(!cloudReady) setCloudSaveStatus('雲端載入逾時，點此重試或檢查網路','error');
-  },20000);
+  cloudLoadWatchdog = setTimeout(() => {
+    if (!cloudReady) setCloudSaveStatus('雲端載入逾時，點此重試', 'error');
+  }, 20000);
 }
-function scheduleCloudSave(){
-  cloudSavePending=true;
-  if(!cloudReady || !GAS_API_URL || GAS_API_URL.includes('貼上你的'))return;
+
+function scheduleCloudSave() {
+  cloudSavePending = true;
+  if (!cloudReady || !GAS_API_URL) return;
   clearTimeout(cloudSaveTimer);
-  cloudSaveTimer=setTimeout(async ()=>{
-    if(cloudSaveInFlight){cloudSavePending=true;return;}
-    cloudSavePending=false;cloudSaveInFlight=true;
-    setCloudSaveStatus('同步至 Google Sheets 中…','saving');
-    const payload=buildCloudPayload();
+  cloudSaveTimer = setTimeout(async () => {
+    if (cloudSaveInFlight) { cloudSavePending = true; return; }
+    cloudSavePending = false;
+    cloudSaveInFlight = true;
+    setCloudSaveStatus('同步至 Google Sheets 中…', 'saving');
+    const payload = buildCloudPayload();
     clearTimeout(cloudSaveWatchdog);
-    cloudSaveWatchdog=setTimeout(()=>{
-      if(cloudSaveInFlight){
-        cloudSaveInFlight=false;
-        setCloudSaveStatus('儲存逾時，尚未確認寫入結果（點此重試）','error');
-        console.error('Google Sheets save timed out');
+    cloudSaveWatchdog = setTimeout(() => {
+      if (cloudSaveInFlight) {
+        cloudSaveInFlight = false;
+        setCloudSaveStatus('儲存逾時，尚未確認寫入結果（點此重試）', 'error');
       }
-    },30000);
-    try{
-      const res=await gasFetch(GAS_API_URL,{
-        method:'POST',
-        headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({action:'save',payload})
+    }, 30000);
+    try {
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'save', payload })
       });
-      const result=await res.json();
-      clearTimeout(cloudSaveWatchdog);cloudSaveInFlight=false;
-      const verified=result && result.ok===true && result.saved &&
-        ['long','annual','weekly','areas'].every(key=>result.saved[key] && result.saved[key].verified===true);
-      if(!verified){
-        setCloudSaveStatus('雲端回傳未通過核對：'+(result&&result.error?result.error:'請勿關閉頁面'),'error');
-        console.error('Unexpected Google Sheets save response',result);
+      const result = await res.json();
+      clearTimeout(cloudSaveWatchdog);
+      cloudSaveInFlight = false;
+      const verified = result && result.ok === true && result.saved &&
+        ['long', 'annual', 'weekly', 'areas'].every(key => result.saved[key] && result.saved[key].verified === true);
+      if (!verified) {
+        setCloudSaveStatus('雲端回傳未通過核對：' + (result && result.error ? result.error : '請勿關閉頁面'), 'error');
         return;
       }
-      if(cloudSavePending){scheduleCloudSave();return;}
-      const now=new Date();
-      const timeStr=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
-      setCloudSaveStatus(`已成功同步至 Google Sheets（${timeStr}）`,'ok');
-      if(result.databaseUrl)cloudDatabaseUrl=result.databaseUrl;
-    }catch(err){
-      clearTimeout(cloudSaveWatchdog);cloudSaveInFlight=false;
-      setCloudSaveStatus('雲端儲存失敗：'+(err&&err.message?err.message:'請查看錯誤紀錄')+'（點此重試）','error');
-      console.error(err);
+      if (cloudSavePending) { scheduleCloudSave(); return; }
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      setCloudSaveStatus(`已成功同步至 Google Sheets（${timeStr}）`, 'ok');
+    } catch (err) {
+      clearTimeout(cloudSaveWatchdog);
+      cloudSaveInFlight = false;
+      setCloudSaveStatus('雲端儲存失敗：' + (err && err.message ? err.message : '網路異常') + '（點此重試）', 'error');
     }
-  },500);
+  }, 500);
 }
-async function loadCloudData(silent=false, retryCount=0){
-  if(silent && (!cloudReady || cloudSavePending || cloudSaveInFlight || cloudRefreshInFlight))return;
-  if(!GAS_API_URL || GAS_API_URL.includes('貼上你的')){
-    setCloudSaveStatus('請先在 index.html 填入 GAS_API_URL 部署網址','error');
+
+async function loadCloudData() {
+  if (!GAS_API_URL) {
+    setCloudSaveStatus('請先在 index.html 填入 GAS_API_URL 部署網址', 'error');
     clearTimeout(cloudLoadWatchdog);
     return;
   }
-  if(silent)cloudRefreshInFlight=true;
-  try{
-    const res=await gasFetch(GAS_API_URL+'?t='+Date.now());
-    const data=await res.json();
-    cloudRefreshInFlight=false;
-    if(!data || typeof data!=='object' || data.ok===false){
-      if(!silent)setCloudSaveStatus('雲端載入失敗：'+(data&&data.error?data.error:'資料格式錯誤')+'（點此重試）','error');
+  try {
+    const res = await fetch(GAS_API_URL + '?t=' + Date.now());
+    const data = await res.json();
+    if (!data || typeof data !== 'object' || data.ok === false) {
+      setCloudSaveStatus('雲端載入失敗：' + (data && data.error ? data.error : '資料格式錯誤') + '（點此重試）', 'error');
       return;
     }
-    if(data.databaseUrl)cloudDatabaseUrl=data.databaseUrl;
-    const signature=JSON.stringify({long:data.long||[],annual:data.annual||[],weekly:data.weekly||[],areas:data.areas||[],initialized:!!data.initialized,longLegacyHtml:data.longLegacyHtml||''});
-    if(silent && signature===cloudDataSignature)return;
-    if(silent && (cloudSavePending || cloudSaveInFlight))return;
-    cloudDataSignature=signature;
-
-    if(data.initialized===true){
-      if(Array.isArray(data.areas)){
-        areas=data.areas.map(r=>({id:String(r[0]),name:String(r[1]),color:String(r[2]||'#6688aa'),sort:Number(r[3]||0)})).sort((a,b)=>a.sort-b.sort);
+    if (data.initialized === true) {
+      if (Array.isArray(data.areas) && data.areas.length) {
+        areas = data.areas.map(r => ({
+          id: String(r[0]),
+          name: String(r[1]),
+          color: String(r[2] || '#6688aa'),
+          sort: Number(r[3] || 0)
+        })).sort((a, b) => a.sort - b.sort);
       }
-      if(data.longLegacyHtml){
-        $('#longRows').innerHTML=data.longLegacyHtml;
-        loadLong();
-      }else{
-        renderLongRows(Array.isArray(data.long)?data.long:[]);
-      }
-      annualData=annualFromRows(Array.isArray(data.annual)?data.annual:[]);
-      weekEvents=weeklyFromRows(Array.isArray(data.weekly)?data.weekly:[]);
-      renderAnnual();renderWeek();
-      cloudReady=true;clearTimeout(cloudLoadWatchdog);
-      setCloudSaveStatus('已同步 Google Sheets 最新資料','ok');
-      if(cloudSavePending)scheduleCloudSave();
+      renderLongRows(Array.isArray(data.long) ? data.long : []);
+      annualData = annualFromRows(Array.isArray(data.annual) ? data.annual : []);
+      weekEvents = weeklyFromRows(Array.isArray(data.weekly) ? data.weekly : []);
+      renderAnnual();
+      renderWeek();
+      cloudReady = true;
+      clearTimeout(cloudLoadWatchdog);
+      setCloudSaveStatus('已同步 Google Sheets 最新資料', 'ok');
+      if (cloudSavePending) scheduleCloudSave();
       return;
     }
 
-    if(Array.isArray(data.areas)&&data.areas.length){
-      areas=data.areas.map(r=>({id:String(r[0]),name:String(r[1]),color:String(r[2]||'#6688aa'),sort:Number(r[3]||0)})).sort((a,b)=>a.sort-b.sort);
-    }
-    cloudReady=false;
-    setCloudSaveStatus('首次初始化：正在確認雲端資料…','saving');
-    const initRes=await gasFetch(GAS_API_URL,{
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action:'initialize',payload:buildCloudPayload()})
+    cloudReady = false;
+    setCloudSaveStatus('首次初始化：正在確認雲端資料…', 'saving');
+    const initRes = await fetch(GAS_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'initialize', payload: buildCloudPayload() })
     });
-    const initResult=await initRes.json();
-    if(initResult && initResult.ok && (initResult.alreadyInitialized || initResult.initializedNow)){
-      loadCloudData(false,0);
-    }else{
-      setCloudSaveStatus('雲端初始化失敗：'+(initResult&&initResult.error?initResult.error:'請查看錯誤紀錄')+'（點此重試）','error');
+    const initResult = await initRes.json();
+    if (initResult && initResult.ok && (initResult.alreadyInitialized || initResult.initializedNow)) {
+      loadCloudData();
+    } else {
+      setCloudSaveStatus('雲端初始化失敗：' + (initResult && initResult.error ? initResult.error : '請檢查權限') + '（點此重試）', 'error');
     }
-  }catch(err){
-    cloudRefreshInFlight=false;
-    if(!silent && retryCount<2){
-      setCloudSaveStatus(`連線不穩，自動重試中（${retryCount+1}/2）…`,'saving');
-      setTimeout(()=>loadCloudData(false,retryCount+1),800);
-      return;
-    }
+  } catch (err) {
     clearTimeout(cloudLoadWatchdog);
-    const detail=err&&err.message?err.message:'請檢查 GAS 部署權限';
-    const hint=detail==='Load failed'?'｜若在 Safari 私密瀏覽發生，請試著用一般分頁或 Chrome 開啟':'';
-    if(!silent)setCloudSaveStatus(`雲端資料載入失敗：${detail}${hint}（點此重試）`,'error');
-    console.error(err);
+    const detail = err && err.message ? err.message : '請檢查 GAS 部署權限';
+    setCloudSaveStatus(`雲端資料載入失敗：${detail}（點此重試）`, 'error');
   }
 }
-const active=localStorage.getItem(STORE+'_active');if(active)activatePage(active);
+
+const active = localStorage.getItem(STORE + '_active');
+if (active) activatePage(active);
 startCloudLoadWatchdog();
-loadCloudData(false,0);
-window.addEventListener('beforeunload', (e) => {
+loadCloudData();
+
+window.addEventListener('beforeunload', e => {
   if (cloudSavePending || cloudSaveInFlight) {
     e.preventDefault();
     e.returnValue = '';
   }
 });
 </script>
-</body></html>
+</body>
+</html>
